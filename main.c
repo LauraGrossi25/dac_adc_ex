@@ -70,7 +70,7 @@ __interrupt void INT_SCI0_RX_ISR(void)
 {
     uint16_t dado_recebido;
 
-    dado_recebido = SCI_readCharBlockingFIFO(SCI0_BASE);
+    dado_recebido = SCI_readCharBlockingFIFO(mySCI0_BASE);
 
     dac_buffer[rx_index] = dado_recebido;
 
@@ -81,7 +81,7 @@ __interrupt void INT_SCI0_RX_ISR(void)
         rx_index = 0;
     }
 
-    SCI_clearInterruptStatus(SCI0_BASE, SCI_INT_RXFF);
+    SCI_clearInterruptStatus(mySCI0_BASE, SCI_INT_RXFF);
 
-    Interrupt_clearACKGroup(INT_SCI0_RX_INTERRUPT_ACK_GROUP);
+    Interrupt_clearACKGroup(INTERRUPT_ACK_GROUP9);
 }

@@ -100,22 +100,22 @@ if __name__ == "__main__":
         print(f"Valor Minimo Gerado: {min(vetor_dac)}")
         print(f"Valor Maximo Gerado: {max(vetor_dac)}")
 
-        # Abre porta serial
-ser = serial.Serial('COM6', 115200)
+                # Abre porta serial
+        ser = serial.Serial('COM6', 115200)
 
-time.sleep(2)
+        time.sleep(2)
 
-print("Enviando vetor para o C2000...")
+        print("Enviando vetor para o C2000...")
 
-for valor in vetor_dac:
+        valor = 2048
 
-    dado = struct.pack('H', valor)
+        dado = struct.pack('<H', valor)
 
-    ser.write(dado)
+        ser.write(dado)
 
-print("Envio concluido!")
+        print("Envio concluido!")
 
-ser.close()
+        ser.close()
 
 
         # Salvar o vetor em arquivo .c

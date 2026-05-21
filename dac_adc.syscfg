@@ -54,6 +54,7 @@ dac1.dacBase          = "DACB_BASE";
 dac1.referenceVoltage = "DAC_REF_ADC_VREFHI";
 
 sci1.$name        = "mySCI0";
+sci1.$hardware    = system.deviceData.board.components.BP_SITE_1.subComponents.SCI;
 sci1.rxQual.$name = "myGPIOQUAL0";
 sci1.txQual.$name = "myGPIOQUAL1";
 
@@ -63,5 +64,5 @@ sci1.txQual.$name = "myGPIOQUAL1";
  * re-solve from scratch.
  */
 sci1.sci.$suggestSolution           = "SCIB";
-sci1.sci.scirxdPin.$suggestSolution = "boosterpack2.73";
-sci1.sci.scitxdPin.$suggestSolution = "boosterpack2.74";
+sci1.sci.scirxdPin.$suggestSolution = "boosterpack1.3";
+sci1.sci.scitxdPin.$suggestSolution = "boosterpack1.4";
