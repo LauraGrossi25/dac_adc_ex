@@ -1,17 +1,17 @@
 /*
  * Arquivo gerado por script Python em 2025-06-21 00:59:09
- * Frequência da Onda: 50.0 Hz
+ * Frequï¿½ncia da Onda: 50.0 Hz
  * Amostras por Ciclo: 200
- * Resolução do DAC: 12 bits (Valores de 0 a 4095)
+ * Resoluï¿½ï¿½o do DAC: 12 bits (Valores de 0 a 4095)
  * Amplitude da Onda (Normalizada 0-1): 0.8
- * Frequência de Amostragem Necessária (para Timer): 10000.00 Hz
+ * Frequï¿½ncia de Amostragem Necessï¿½ria (para Timer): 10000.00 Hz
  * Valor PRD Recomendado para o Timer: 19999
  */
 
 #include <stdint.h>
 
 // Vetor contendo os valores para o DAC
-const uint16_t dac_buffer[200] = {
+const uint16_t dac_buffer[200] = {    
     2048,     2099,     2150,     2202,     2253,     2304,     2354,     2405,     2455,     2504,
     2554,     2602,     2650,     2698,     2745,     2791,     2837,     2881,     2925,     2968,
     3010,     3051,     3092,     3131,     3169,     3206,     3242,     3276,     3310,     3342,
