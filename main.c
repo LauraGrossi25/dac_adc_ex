@@ -16,6 +16,7 @@ uint16_t dac_buffer[TAM_BUFFER_DAC];
 volatile uint16_t rx_index = 0;
 volatile uint16_t adc_buffer[TAM_BUFFER_ADC];
 volatile float gain = 1.0f;
+volatile Protocol_Header_t g_prot_header = {CMD_NONE,0};
 
 void main(void)
 {
@@ -62,4 +63,25 @@ __interrupt void INT_myCPUTIMER1_ISR(void)
     static uint16_t cnt_dac = 0;
     DAC_setShadowValue(DAC0_BASE, (uint16_t) (gain*dac_buffer[cnt_dac]));
     cnt_dac = (cnt_dac+1)%TAM_BUFFER_DAC;
+}
+
+
+__interrupt void INT_SCI0_RX_ISR(void)
+{
+    uint16_t dado_recebido;
+
+    dado_recebido = SCI_readCharBlockingFIFO(SCI0_BASE);
+
+    dac_buffer[rx_index] = dado_recebido;
+
+    rx_index++;
+
+    if(rx_index >= TAM_BUFFER_DAC)
+    {
+        rx_index = 0;
+    }
+
+    SCI_clearInterruptStatus(SCI0_BASE, SCI_INT_RXFF);
+
+    Interrupt_clearACKGroup(INT_SCI0_RX_INTERRUPT_ACK_GROUP);
 }
