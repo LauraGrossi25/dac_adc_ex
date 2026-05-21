@@ -1,5 +1,8 @@
 import math
 import datetime
+import serial
+import struct
+import time
 
 def gerar_vetor_dac_parametrizado(frequencia_onda, amostras_por_ciclo, dac_bits, amplitude_normalizada):
     """
@@ -97,8 +100,26 @@ if __name__ == "__main__":
         print(f"Valor Minimo Gerado: {min(vetor_dac)}")
         print(f"Valor Maximo Gerado: {max(vetor_dac)}")
 
+        # Abre porta serial
+ser = serial.Serial('COM6', 115200)
+
+time.sleep(2)
+
+print("Enviando vetor para o C2000...")
+
+for valor in vetor_dac:
+
+    dado = struct.pack('H', valor)
+
+    ser.write(dado)
+
+print("Envio concluido!")
+
+ser.close()
+
+
         # Salvar o vetor em arquivo .c
-        salvar_vetor_em_arquivo_c("dac_buffer_values.c", vetor_dac, freq_onda, num_amostras, res_dac, amplitude_norm, freq_amostragem, prd_timer)
+        #salvar_vetor_em_arquivo_c("dac_buffer_values.c", vetor_dac, freq_onda, num_amostras, res_dac, amplitude_norm, freq_amostragem, prd_timer)
 
     except ValueError as e:
         print(f"\nErro de entrada: {e}. Por favor, digite valores numéricos válidos e verifique o range da amplitude.")

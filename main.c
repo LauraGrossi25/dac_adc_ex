@@ -5,13 +5,15 @@
 #include "device.h"
 #include "board.h"
 #include "math.h"
+#include "scicomm.h"
 
 //
 // Main
 //
 #define TAM_BUFFER_DAC 200
 #define TAM_BUFFER_ADC 100
-extern uint16_t dac_buffer[];
+uint16_t dac_buffer[TAM_BUFFER_DAC];
+volatile uint16_t rx_index = 0;
 volatile uint16_t adc_buffer[TAM_BUFFER_ADC];
 volatile float gain = 1.0f;
 
