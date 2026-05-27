@@ -107,11 +107,13 @@ if __name__ == "__main__":
 
         print("Enviando vetor para o C2000...")
 
-        valor = 2048
+        for valor in vetor_dac:
 
-        dado = struct.pack('<H', valor)
+            dado = struct.pack('<H', valor)
 
-        ser.write(dado)
+            ser.write(dado)
+
+            time.sleep(0.001)
 
         print("Envio concluido!")
 

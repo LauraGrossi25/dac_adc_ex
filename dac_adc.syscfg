@@ -50,13 +50,15 @@ cputimer2.timerInt.enableInterrupt = true;
 
 dac1.$name            = "DAC0";
 dac1.enableOutput     = true;
-dac1.dacBase          = "DACB_BASE";
 dac1.referenceVoltage = "DAC_REF_ADC_VREFHI";
+dac1.dacBase          = "DACB_BASE";
 
-sci1.$name        = "mySCI0";
-sci1.$hardware    = system.deviceData.board.components.BP_SITE_1.subComponents.SCI;
-sci1.rxQual.$name = "myGPIOQUAL0";
-sci1.txQual.$name = "myGPIOQUAL1";
+sci1.$name                      = "mySCI0";
+sci1.selectRegisteredInterrupts = ["registerRxInt"];
+sci1.rxFifo                     = "SCI_FIFO_RX2";
+sci1.$hardware                  = system.deviceData.board.components.BP_SITE_1.subComponents.SCI;
+sci1.rxQual.$name               = "myGPIOQUAL0";
+sci1.txQual.$name               = "myGPIOQUAL1";
 
 /**
  * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future
